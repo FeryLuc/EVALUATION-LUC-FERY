@@ -1,5 +1,6 @@
 import DB from '../../DB.js';
 import Contact from '../contact/Contact.js';
+import getTemplate from './template.js';
 export default class Contactlist {
   constructor(data) {
     this.domEl = document.querySelector(data.el);
@@ -13,6 +14,10 @@ export default class Contactlist {
     this.render();
   }
   render() {
+    this.domEl.innerHTML = getTemplate();
+    this.contacts.forEach((c) =>
+      c.render(this.domEl.querySelector('.contact-list'))
+    );
     console.log('template Contactlist lancé');
   }
 }

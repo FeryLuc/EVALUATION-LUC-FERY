@@ -1,3 +1,4 @@
+import getTemplate from './template.js';
 export default class Contact {
   constructor(data) {
     this.firstname = data.firstname;
@@ -5,7 +6,10 @@ export default class Contact {
     this.email = data.email;
   }
 
-  render() {
+  render(el) {
+    const div = document.createElement('div');
+    div.innerHTML = getTemplate(this);
+    el.append(div);
     console.log('template Contact lancé');
   }
 }
