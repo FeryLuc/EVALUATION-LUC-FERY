@@ -40,6 +40,7 @@ export default class Contactlist {
   }
   //Feature ADD CONTACT
   async addContact(data) {
+    this.checkData(data);
     //Ajout DB
     const contact = await DB.create(data);
     //Création d'un new Contact
@@ -48,6 +49,21 @@ export default class Contactlist {
     this.contacts.push(newContact);
     //Ajout dans le DOM
     newContact.render(this.contactList);
+
+    this.renderContactCount();
+  }
+
+  //Feature DELETE CONTACT
+  async deleteOneById(id) {
+    //suppr de la DB
+    const resp = await DB.deleteOneById(id);
+    //suppr du tableau
+    this.contacts.splice(
+      this.contacts.findIndex((c) => c.id == id),
+      1
+    );
+    //suppr du dom
+    this.domEl.querySelector(`[data-id="${id}"]`).remove();
 
     this.renderContactCount();
   }
