@@ -4,6 +4,8 @@ import getTemplate from './template.js';
 export default class Contactlist {
   constructor(data) {
     this.domEl = document.querySelector(data.el);
+    this.form = null;
+    this.contactList = null;
     this.contacts = [];
     DB.setApiUrl(data.url);
     this.loadContacts();
@@ -24,9 +26,39 @@ export default class Contactlist {
   //Feature Render template
   render() {
     this.domEl.innerHTML = getTemplate();
-    this.contacts.forEach((c) =>
-      c.render(this.domEl.querySelector('.contact-list'))
-    );
+    this.form = this.domEl.querySelector('aside');
+    this.contactList = this.domEl.querySelector('.contact-list');
+    this.contacts.forEach((c) => c.render(this.contactList));
     this.renderContactCount();
+    this.initEvents();
+  }
+  //Feature reset form
+  resetForm() {
+    this.form.querySelector('.formFirstname').value = '';
+    this.form.querySelector('.formLastname').value = '';
+    this.form.querySelector('.formEmail').value = '';
+  }
+  //Feature ADD CONTACT
+  async addContact(data) {
+    //Ajout DB
+    const contact = await DB.create(data);
+    //Création d'un new Contact
+    const newContact = new Contact(contact);
+    //Ajout dans le taleau
+    this.contacts.push(newContact);
+    //Ajout dans le DOM
+    newContact.render(this.contactList);
+
+    this.renderContactCount();
+  }
+  initEvents() {
+    this.domEl.querySelector('.addCta').addEventListener('click', (e) => {
+      this.addContact({
+        firstname: this.form.querySelector('.formFirstname').value,
+        lastname: this.form.querySelector('.formLastname').value,
+        email: this.form.querySelector('.formEmail').value,
+      });
+      this.resetForm();
+    });
   }
 }
