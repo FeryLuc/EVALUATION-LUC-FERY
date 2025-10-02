@@ -4,12 +4,14 @@ export default class Contact {
     this.firstname = data.firstname;
     this.lastname = data.lastname;
     this.email = data.email;
+    this.domElt = null;
   }
-
+  //Feature Render template
   render(el) {
-    const div = document.createElement('div');
-    el.append(div);
-    div.outerHTML = getTemplate(this);
+    const template = document.createElement('template');
+    template.innerHTML = getTemplate(this);
+    this.domElt = template.content.firstElementChild;
+    el.append(this.domElt);
     console.log('template Contact lancé');
   }
 }
