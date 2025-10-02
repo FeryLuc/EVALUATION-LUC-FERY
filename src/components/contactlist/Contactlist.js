@@ -15,14 +15,6 @@ export default class Contactlist {
     this.contacts = contacts.map((c) => new Contact(c));
     this.render();
   }
-  //Feature Contact Count
-  getContactCount() {
-    return this.contacts.length;
-  }
-  renderContactCount() {
-    this.domEl.querySelector('.contact-count').innerText =
-      this.getContactCount();
-  }
   //Feature Render template
   render() {
     this.domEl.innerHTML = getTemplate();
@@ -32,25 +24,44 @@ export default class Contactlist {
     this.renderContactCount();
     this.initEvents();
   }
-  //Feature reset form
+
+  //Feature Contact Count
+  getContactCount() {
+    return this.contacts.length;
+  }
+  renderContactCount() {
+    this.domEl.querySelector('.contact-count').innerText =
+      this.getContactCount();
+  }
+
+  //Utilitaires
   resetForm() {
     this.form.querySelector('.formFirstname').value = '';
     this.form.querySelector('.formLastname').value = '';
     this.form.querySelector('.formEmail').value = '';
   }
+  checkEntries(data) {
+    if (!data.firstname || !data.lastname || !data.email) {
+      alert('All fields are required');
+      return;
+    }
+    return true;
+  }
+
   //Feature ADD CONTACT
   async addContact(data) {
-    this.checkData(data);
-    //Ajout DB
-    const contact = await DB.create(data);
-    //Création d'un new Contact
-    const newContact = new Contact(contact);
-    //Ajout dans le taleau
-    this.contacts.push(newContact);
-    //Ajout dans le DOM
-    newContact.render(this.contactList);
-
-    this.renderContactCount();
+    if (this.checkEntries(data)) {
+      //Ajout DB
+      const contact = await DB.create(data);
+      //Création d'un new Contact
+      const newContact = new Contact(contact);
+      //Ajout dans le taleau
+      this.contacts.push(newContact);
+      //Ajout dans le DOM
+      newContact.render(this.contactList);
+      //Render cu compteur
+      this.renderContactCount();
+    }
   }
 
   //Feature DELETE CONTACT
@@ -64,9 +75,10 @@ export default class Contactlist {
     );
     //suppr du dom
     this.domEl.querySelector(`[data-id="${id}"]`).remove();
-
+    //Render du compteur
     this.renderContactCount();
   }
+
   initEvents() {
     this.domEl.querySelector('.addCta').addEventListener('click', (e) => {
       this.addContact({
