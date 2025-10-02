@@ -7,6 +7,7 @@ export default class DB {
     const response = await fetch(this.apiUrl + 'contacts');
     return response.json();
   }
+
   static async create(data) {
     const response = await fetch(this.apiUrl + 'contacts', {
       method: 'POST',
@@ -19,6 +20,20 @@ export default class DB {
     });
     return response.json();
   }
+
+  static async updateOne(contact) {
+    const response = await fetch(this.apiUrl + 'contacts/' + contact.id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        firstname: contact.firstname,
+        lastname: contact.lastname,
+        email: contact.email,
+      }),
+    });
+    return response.json();
+  }
+
   static async deleteOneById(id) {
     const response = await fetch(this.apiUrl + 'contacts/' + id, {
       method: 'DELETE',
