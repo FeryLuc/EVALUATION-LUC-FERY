@@ -8,8 +8,8 @@ export default class Contact {
 
   render(el) {
     const div = document.createElement('div');
-    div.innerHTML = getTemplate(this);
     el.append(div);
+    div.outerHTML = getTemplate(this);
     console.log('template Contact lancé');
   }
 }
