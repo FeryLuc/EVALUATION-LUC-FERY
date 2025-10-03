@@ -21,17 +21,17 @@ export default class Contactlist {
     this.form = this.domEl.querySelector('aside');
     this.contactList = this.domEl.querySelector('.contact-list');
     this.contacts.forEach((c) => c.render(this.contactList));
-    this.renderContactCount();
+    this.renderContactCount(this.contacts);
     this.initEvents();
   }
 
   //Feature Contact Count
-  getContactCount() {
-    return this.contacts.length;
+  getContactCount(arr) {
+    return arr.length;
   }
-  renderContactCount() {
+  renderContactCount(arr) {
     this.domEl.querySelector('.contact-count').innerText =
-      this.getContactCount();
+      this.getContactCount(arr);
   }
 
   //Utilitaires
@@ -60,7 +60,7 @@ export default class Contactlist {
       //Ajout dans le DOM
       newContact.render(this.contactList);
       //Render cu compteur
-      this.renderContactCount();
+      this.renderContactCount(this.contacts);
     }
   }
 
@@ -76,8 +76,9 @@ export default class Contactlist {
     //suppr du dom
     this.domEl.querySelector(`[data-id="${id}"]`).remove();
     //Render du compteur
-    this.renderContactCount();
+    this.renderContactCount(this.contacts);
   }
+
   //Feature BONUS - TRI
   sortContactsByField(field) {
     if (field.classList.contains('sortFirstname')) {
@@ -89,6 +90,20 @@ export default class Contactlist {
     }
     this.render();
   }
+
+  //Feature BONUS - FILTRE
+  searchInTable(search) {
+    const filteredContacts = this.contacts.filter(
+      (c) =>
+        c.firstname.toLowerCase().includes(search) ||
+        c.lastname.toLowerCase().includes(search) ||
+        c.email.toLowerCase().includes(search)
+    );
+    this.contactList.innerHTML = '';
+    filteredContacts.forEach((c) => c.render(this.contactList));
+    this.renderContactCount(filteredContacts);
+  }
+
   initEvents() {
     this.domEl.querySelector('.addCta').addEventListener('click', (e) => {
       this.addContact({
@@ -100,6 +115,10 @@ export default class Contactlist {
     });
     this.domEl.querySelector('thead').addEventListener('click', (e) => {
       this.sortContactsByField(e.target);
+    });
+    this.domEl.querySelector('.filterInput').addEventListener('input', (e) => {
+      const search = e.target.value.toLowerCase();
+      this.searchInTable(search);
     });
   }
 }
