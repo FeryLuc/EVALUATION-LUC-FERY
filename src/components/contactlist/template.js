@@ -57,11 +57,11 @@ export default function getTemplate() {
           <thead>
             <tr class="bg-gray-200">
               <th class="text-left p-4 rounded-tl-lg">
-                <a href="#">Firstname</a>
+                <a class="sortFirstname" href="#">Firstname</a>
               </th>
-              <th class="text-left p-4"><a href="#">Lastname</a></th>
+              <th class="text-left p-4"><a class="sortLastname" href="#">Lastname</a></th>
               <th class="text-left p-4">
-                <a href="#">Email</a>
+                <a class="sortEmail" href="#">Email</a>
               </th>
               <th class="text-right p-4 rounded-tr-lg">Actions</th>
             </tr>

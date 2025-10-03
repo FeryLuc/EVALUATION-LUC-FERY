@@ -78,7 +78,17 @@ export default class Contactlist {
     //Render du compteur
     this.renderContactCount();
   }
-
+  //Feature BONUS - TRI
+  sortContactsByField(field) {
+    if (field.classList.contains('sortFirstname')) {
+      this.contacts.sort((a, b) => a.firstname.localeCompare(b.firstname));
+    } else if (field.classList.contains('sortLastname')) {
+      this.contacts.sort((a, b) => a.lastname.localeCompare(b.lastname));
+    } else if (field.classList.contains('sortEmail')) {
+      this.contacts.sort((a, b) => a.email.localeCompare(b.email));
+    }
+    this.render();
+  }
   initEvents() {
     this.domEl.querySelector('.addCta').addEventListener('click', (e) => {
       this.addContact({
@@ -87,6 +97,9 @@ export default class Contactlist {
         email: this.form.querySelector('.formEmail').value,
       });
       this.resetForm();
+    });
+    this.domEl.querySelector('thead').addEventListener('click', (e) => {
+      this.sortContactsByField(e.target);
     });
   }
 }
