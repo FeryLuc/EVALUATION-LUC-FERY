@@ -9,12 +9,12 @@ export default class Contact {
     this.domElt = null;
   }
   //Feature Render template
-  render(el) {
+  render() {
     const template = document.createElement('template');
     template.innerHTML = getTemplate(this);
     this.domElt = template.content.firstElementChild;
     this.initEvents();
-    el.append(this.domElt);
+    return this.domElt;
   }
   //Feature UPDATE CONTACT
   async update(data) {

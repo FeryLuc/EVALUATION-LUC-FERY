@@ -20,7 +20,7 @@ export default class Contactlist {
     this.domEl.innerHTML = getTemplate();
     this.form = this.domEl.querySelector('aside');
     this.contactList = this.domEl.querySelector('.contact-list');
-    this.contacts.forEach((c) => c.render(this.contactList));
+    this.contacts.forEach((c) => this.contactList.append(c.render()));
     this.renderContactCount(this.contacts);
     this.initEvents();
   }
@@ -58,7 +58,7 @@ export default class Contactlist {
       //Ajout dans le taleau
       this.contacts.push(newContact);
       //Ajout dans le DOM
-      newContact.render(this.contactList);
+      this.contactList.append(newContact.render());
       //Render cu compteur
       this.renderContactCount(this.contacts);
     }
@@ -100,7 +100,7 @@ export default class Contactlist {
         c.email.toLowerCase().includes(search)
     );
     this.contactList.innerHTML = '';
-    filteredContacts.forEach((c) => c.render(this.contactList));
+    filteredContacts.forEach((c) => this.contactList.append(c.render()));
     this.renderContactCount(filteredContacts);
   }
 
