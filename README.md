@@ -18,7 +18,7 @@ Un bouton intégré à chaque ligne du tableau permet de supprimer le contact co
 Un bouton *Modifier* ouvre un formulaire pré-rempli afin de mettre à jour les informations du contact.
 
 ### 🔽🔼 Tri par colonnes
-Un clic sur les en-têtes de colonnes (firstname, lastname, email) permet de trier le tableau en ordre croissant ou décroissant.
+Un clic sur les en-têtes de colonnes (firstname, lastname, email) permet de trier le tableau en ordre croissant.
 
 ### 🔍 Barre de recherche
 Une barre de recherche dynamique permet de filtrer les contacts en temps réel selon le prénom, le nom ou l’adresse e-mail.
