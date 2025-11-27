@@ -12,6 +12,7 @@ export default class Contactlist {
   }
   async loadContacts() {
     const contacts = await DB.findAll();
+
     this.contacts = contacts.map((c) => new Contact(c));
     this.render();
   }
