@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/EVALUATION-LUC-FERY/',
+  base: '/EVAL-CONTACTLIST-LUC-FERY/',
 });
