@@ -43,3 +43,5 @@ L’application utilise **MockAPI** pour gérer l’ensemble du CRUD :
 MockAPI sert de backend simulé, facilitant les tests et la gestion des données.
 
 ---
+
+[Demo](https://feryluc.github.io/EVALUATION-LUC-FERY/)
